@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LuxeNest Hotels | Luxury Hotel Booking</title>
+<link rel="stylesheet" href="style.css">
+<style src="./script.js"></style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">🏨</div>
+        Luxe<span>Nest</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#history">Bookings</a></li>
+    </ul>
+
+    <div class="nav-actions">
+
+        <button class="icon-btn" onclick="toggleDark()">
+            🌙
+        </button>
+
+        <button class="icon-btn" onclick="toggleThemePanel()">
+            🎨
+        </button>
+
+    </div>
+
+</nav>
+
+<!-- THEME PANEL -->
+
+<div class="theme-panel" id="themePanel">
+
+    <h3>🎨 Choose Theme</h3>
+
+    <div class="colors">
+
+        <div class="color"
+             style="background:linear-gradient(135deg,#e63972,#7048e8)"
+             onclick="changeTheme('#e63972','#7048e8','#00a8e8')"></div>
+
+        <div class="color"
+             style="background:linear-gradient(135deg,#00b894,#0984e3)"
+             onclick="changeTheme('#00b894','#0984e3','#00cec9')"></div>
+
+        <div class="color"
+             style="background:linear-gradient(135deg,#ff9f1c,#ff006e)"
+             onclick="changeTheme('#ff9f1c','#ff006e','#8338ec')"></div>
+
+        <div class="color"
+             style="background:linear-gradient(135deg,#06d6a0,#118ab2)"
+             onclick="changeTheme('#06d6a0','#118ab2','#073b4c')"></div>
+
+        <div class="color"
+             style="background:linear-gradient(135deg,#e91e63,#9c27b0)"
+             onclick="changeTheme('#e91e63','#9c27b0','#673ab7')"></div>
+
+        <div class="color"
+             style="background:linear-gradient(135deg,#f72585,#4361ee)"
+             onclick="changeTheme('#f72585','#4361ee','#4cc9f0')"></div>
+
+    </div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            ✨ Premium Hotels • Better Experiences
+        </span>
+
+        <h1>
+            Find Your
+            <span class="gradient">
+                Perfect Stay.
+            </span>
+        </h1>
+
+        <p>
+            Discover luxury rooms, exclusive offers
+            and unforgettable hotel experiences with
+            LuxeNest Hotels.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#rooms" class="btn primary">
+                Explore Rooms →
+            </a>
+
+            <a href="#location" class="btn outline">
+                View Location
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image-area">
+
+        <div class="hero-image"></div>
+
+        <div class="float-card rating">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <strong>4.9 / 5</strong>
+
+            <p>2,500+ Reviews</p>
+
+        </div>
+
+        <div class="float-card booked">
+
+            <strong>🔥 85%</strong>
+
+            <p>Rooms booked today</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SEARCH -->
+
+<div class="search-container">
+
+    <div class="search-box">
+
+        <div class="search-field">
+            <label>📍 Destination</label>
+            <select id="destination">
+                <option value="">Select one destination</option>
+                <option value="Indiranagar, Bengaluru">Indiranagar, Bengaluru</option>
+                <option value="MG Road, Bengaluru">MG Road, Bengaluru</option>
+                <option value="Koramangala, Bengaluru">Koramangala, Bengaluru</option>
+                <option value="Whitefield, Bengaluru">Whitefield, Bengaluru</option>
+                <option value="Anna Nagar, Chennai">Anna Nagar, Chennai</option>
+                <option value="Calangute, Goa">Calangute, Goa</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+
+            <label>📅 Check-in</label>
+
+            <input id="searchIn" type="date">
+
+        </div>
+
+        <div class="search-field">
+
+            <label>📅 Check-out</label>
+
+            <input id="searchOut" type="date">
+
+        </div>
+
+        <div class="search-field">
+
+            <label>👥 Guests</label>
+
+            <select id="guests">
+
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4 Guests</option>
+                <option>5+ Guests</option>
+
+            </select>
+
+        </div>
+
+        <button class="btn primary" onclick="searchHotel()">
+            🔍 Search
+        </button>
+
+    </div>
+
+</div>
+
+<div class="search-result-note" id="searchResult">Select a destination and click Search to view matching rooms.</div>
+
+<!-- ROOMS -->
+
+<section id="rooms">
+
+    <div class="section-head">
+
+        <small>Premium Accommodation</small>
+
+        <h2>Our Featured Rooms</h2>
+
+        <p>
+            Select a destination above to see only the rooms available in that location.
+        </p>
+
+    </div>
+
+    <div class="room-grid">
+
+        <!-- ROOM 1 -->
+
+        <div class="room-card">
+
+            <div class="room-image">
+
+                <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=85">
+
+                <span class="badge">Luxury</span>
+
+                <button class="wishlist" onclick="wishlist(this)">
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="room-info">
+
+                <h3>Indiranagar Luxury Suite</h3>
+
+                <div class="location">
+                    📍 Indiranagar, Bengaluru
+                </div>
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    Premium ocean-view suite with private
+                    lounge and luxury bathroom.
+                </p>
+
+                <div class="features">
+                    <span>🛏 King Bed</span>
+                    <span>🌊 Sea View</span>
+                    <span>🛁 Jacuzzi</span>
+                    <span>📶 WiFi</span>
+                </div>
+
+                <div class="room-bottom">
+
+                    <div class="price">
+                        ₹8,500
+                        <small>/night</small>
+                    </div>
+
+                    <button class="book-btn"
+                            onclick="openBooking('Indiranagar Luxury Suite',8500)">
+                        Book
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ROOM 2 -->
+
+        <div class="room-card">
+
+            <div class="room-image">
+
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=85">
+
+                <span class="badge">Family</span>
+
+                <button class="wishlist" onclick="wishlist(this)">
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="room-info">
+
+                <h3>Grand Family Room</h3>
+
+                <div class="location">
+                    📍 MG Road, Bengaluru
+                </div>
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    Spacious family room with modern
+                    amenities and complimentary breakfast.
+                </p>
+
+                <div class="features">
+                    <span>🛏 2 Beds</span>
+                    <span>📺 Smart TV</span>
+                    <span>❄ AC</span>
+                    <span>🍳 Breakfast</span>
+                </div>
+
+                <div class="room-bottom">
+
+                    <div class="price">
+                        ₹6,500
+                        <small>/night</small>
+                    </div>
+
+                    <button class="book-btn"
+                            onclick="openBooking('Grand Family Room',6500)">
+                        Book
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ROOM 3 -->
+
+        <div class="room-card">
+
+            <div class="room-image">
+
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85">
+
+                <span class="badge">Romantic</span>
+
+                <button class="wishlist" onclick="wishlist(this)">
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="room-info">
+
+                <h3>Romantic Couple Room</h3>
+
+                <div class="location">
+                    📍 Calangute, Goa
+                </div>
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    Beautiful romantic room designed for
+                    couples and special occasions.
+                </p>
+
+                <div class="features">
+                    <span>❤️ King Bed</span>
+                    <span>🌹 Decor</span>
+                    <span>📺 TV</span>
+                    <span>☕ Coffee</span>
+                </div>
+
+                <div class="room-bottom">
+
+                    <div class="price">
+                        ₹5,500
+                        <small>/night</small>
+                    </div>
+
+                    <button class="book-btn"
+                            onclick="openBooking('Romantic Couple Room',5500)">
+                        Book
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ROOM 4 -->
+
+        <div class="room-card">
+
+            <div class="room-image">
+
+                <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=900&q=85">
+
+                <span class="badge">Business</span>
+
+                <button class="wishlist" onclick="wishlist(this)">
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="room-info">
+
+                <h3>Executive Business Room</h3>
+
+                <div class="location">
+                    📍 Koramangala, Bengaluru
+                </div>
+
+                <div class="stars">★★★★☆</div>
+
+                <p>
+                    Modern business room with dedicated
+                    workspace and high-speed internet.
+                </p>
+
+                <div class="features">
+                    <span>💻 Desk</span>
+                    <span>⚡ WiFi</span>
+                    <span>☕ Coffee</span>
+                    <span>📞 Phone</span>
+                </div>
+
+                <div class="room-bottom">
+
+                    <div class="price">
+                        ₹7,000
+                        <small>/night</small>
+                    </div>
+
+                    <button class="book-btn"
+                            onclick="openBooking('Executive Business Room',7000)">
+                        Book
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ROOM 5 -->
+
+        <div class="room-card">
+
+            <div class="room-image">
+
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85">
+
+                <span class="badge">Premium</span>
+
+                <button class="wishlist" onclick="wishlist(this)">
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="room-info">
+
+                <h3>Presidential Suite</h3>
+
+                <div class="location">
+                    📍 Whitefield, Bengaluru
+                </div>
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    Ultimate luxury suite with jacuzzi,
+                    dining area and skyline views.
+                </p>
+
+                <div class="features">
+                    <span>👑 Premium</span>
+                    <span>🛁 Jacuzzi</span>
+                    <span>🍽 Dining</span>
+                    <span>🌆 Skyline</span>
+                </div>
+
+                <div class="room-bottom">
+
+                    <div class="price">
+                        ₹12,000
+                        <small>/night</small>
+                    </div>
+
+                    <button class="book-btn"
+                            onclick="openBooking('Presidential Suite',12000)">
+                        Book
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ROOM 6 -->
+
+        <div class="room-card">
+
+            <div class="room-image">
+
+                <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=900&q=85">
+
+                <span class="badge">Best Value</span>
+
+                <button class="wishlist" onclick="wishlist(this)">
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="room-info">
+
+                <h3>Comfort Family Room</h3>
+
+                <div class="location">
+                    📍 Anna Nagar, Chennai
+                </div>
+
+                <div class="stars">★★★★☆</div>
+
+                <p>
+                    Affordable and comfortable room for
+                    families and groups.
+                </p>
+
+                <div class="features">
+                    <span>🛏 Twin Beds</span>
+                    <span>📺 TV</span>
+                    <span>📶 WiFi</span>
+                    <span>🍳 Breakfast</span>
+                </div>
+
+                <div class="room-bottom">
+
+                    <div class="price">
+                        ₹4,500
+                        <small>/night</small>
+                    </div>
+
+                    <button class="book-btn"
+                            onclick="openBooking('Comfort Family Room',4500)">
+                        Book
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OFFERS REMOVED FROM BOOKING FLOW -->
+
+<!-- FACILITIES -->
+
+<section id="facilities">
+
+    <div class="section-head">
+
+        <small>Hotel Experience</small>
+
+        <h2>Premium Facilities</h2>
+
+        <p>
+            Everything you need for a memorable stay.
+        </p>
+
+    </div>
+
+    <div class="facility-grid">
+
+        <div class="facility">
+            <div class="facility-icon">🏊</div>
+            <h3>Infinity Pool</h3>
+            <p>Relax in our beautiful rooftop pool.</p>
+        </div>
+
+        <div class="facility">
+            <div class="facility-icon">🍽️</div>
+            <h3>Fine Dining</h3>
+            <p>Delicious meals prepared by expert chefs.</p>
+        </div>
+
+        <div class="facility">
+            <div class="facility-icon">🧖</div>
+            <h3>Luxury Spa</h3>
+            <p>Premium wellness and relaxation treatments.</p>
+        </div>
+
+        <div class="facility">
+            <div class="facility-icon">🏋️</div>
+            <h3>Fitness Center</h3>
+            <p>Modern gym with premium equipment.</p>
+        </div>
+
+        <div class="facility">
+            <div class="facility-icon">🚗</div>
+            <h3>Valet Parking</h3>
+            <p>Safe and convenient parking service.</p>
+        </div>
+
+        <div class="facility">
+            <div class="facility-icon">📶</div>
+            <h3>High-Speed WiFi</h3>
+            <p>Fast internet throughout the property.</p>
+        </div>
+
+        <div class="facility">
+            <div class="facility-icon">🛎️</div>
+            <h3>24/7 Concierge</h3>
+            <p>Our hospitality team is always available.</p>
+        </div>
+
+        <div class="facility">
+            <div class="facility-icon">🥐</div>
+            <h3>Daily Breakfast</h3>
+            <p>Fresh breakfast served every morning.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LOCATION -->
+
+<section class="location-section" id="location">
+
+    <div class="section-head">
+
+        <small>Find Our Hotel</small>
+
+        <h2>Prime Location</h2>
+
+        <p>
+            Visit our premium hotel at a convenient location.
+        </p>
+
+    </div>
+
+    <div class="location-container">
+
+        <div class="location-map">
+
+            <iframe
+                src="https://www.openstreetmap.org/export/embed.html?bbox=77.625%2C12.968%2C77.650%2C12.990&layer=mapnik&marker=12.9784%2C77.6408"
+                loading="lazy">
+            </iframe>
+
+        </div>
+
+        <div class="location-content">
+
+            <span class="location-badge">
+                📍 Hotel Location
+            </span>
+
+            <h2>LuxeNest Bengaluru</h2>
+
+            <p>
+                Our beautiful hotel is located in
+                <strong>Indiranagar, Bengaluru</strong>.
+                Enjoy premium rooms, restaurants,
+                shopping and entertainment nearby.
+            </p>
+
+            <div class="nearby">
+
+                <div>
+                    🚉
+                    <strong>Indiranagar Metro</strong>
+                    <br>
+                    <small>5 minutes</small>
+                </div>
+
+                <div>
+                    🛍️
+                    <strong>Shopping Area</strong>
+                    <br>
+                    <small>3 minutes</small>
+                </div>
+
+                <div>
+                    ✈️
+                    <strong>Airport</strong>
+                    <br>
+                    <small>35 minutes</small>
+                </div>
+
+                <div>
+                    🍽️
+                    <strong>Restaurants</strong>
+                    <br>
+                    <small>2 minutes</small>
+                </div>
+
+            </div>
+
+            <button class="btn primary" onclick="getDirections()">
+                🗺️ Get Directions
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BOOKING HISTORY -->
+
+<section id="history">
+
+    <div class="section-head">
+
+        <small>My Reservations</small>
+
+        <h2>Booking History</h2>
+
+        <p>
+            Manage your LuxeNest reservations.
+        </p>
+
+    </div>
+
+    <div class="history-container" id="historyList">
+
+        <div class="history-card">
+
+            <div class="history-top">
+
+                <div>
+
+                    <div class="hotel-name">
+                        No bookings yet
+                    </div>
+
+                    <div class="booking-id">
+                        Your new bookings will appear here.
+                    </div>
+
+                </div>
+
+                <span class="status">
+                    Ready to Book
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <h2>🏨 LuxeNest Hotels</h2>
+
+            <p>
+                Premium accommodation,
+                beautiful locations and
+                exceptional hospitality.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Explore</h3>
+
+            <ul>
+                <li>Hotels</li>
+                <li>Rooms</li>
+                <li>Offers</li>
+                <li>Facilities</li>
+            </ul>
+
+        </div>
+
+        <div>
+
+            <h3>Support</h3>
+
+            <ul>
+                <li>Help Center</li>
+                <li>Contact Us</li>
+                <li>Cancellation</li>
+                <li>Privacy</li>
+            </ul>
+
+        </div>
+
+        <div>
+
+            <h3>Contact</h3>
+
+            <ul>
+                <li>📞 +91 98765 43210</li>
+                <li>📧 hello@luxenest.com</li>
+                <li>📍 Indiranagar, Bengaluru</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <hr style="margin:40px 0;border-color:#333;">
+
+    <p style="text-align:center;">
+        © 2026 LuxeNest Hotels. All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- BOOKING MODAL -->
+
+<div class="modal" id="bookingModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>🏨 Complete Your Booking</h2>
+                <p id="selectedRoom"></p>
+            </div>
+
+            <button class="close" onclick="closeBooking()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your name">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Mobile Number</label>
+
+                <input
+                    type="tel"
+                    id="mobile"
+                    placeholder="10 digit mobile number"
+                    maxlength="10"
+                    inputmode="numeric"
+                    oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter email address">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Address</label>
+
+            <textarea
+                id="address"
+                placeholder="Enter your address"></textarea>
+
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Check-in</label>
+                <input type="date" id="checkin">
+            </div>
+            <div class="form-group">
+                <label>Check-out</label>
+                <input type="date" id="checkout">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Guests</label>
+                <select id="bookingGuests">
+                    <option>1 Guest</option>
+                    <option>2 Guests</option>
+                    <option>3 Guests</option>
+                    <option>4 Guests</option>
+                    <option>5+ Guests</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Destination</label>
+                <input type="text" id="bookingLocation" readonly>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" id="city" placeholder="Enter city">
+            </div>
+            <div class="form-group">
+                <label>Pincode</label>
+                <input type="tel" id="pincode" placeholder="6 digit pincode" maxlength="6" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+            </div>
+        </div>
+
+        <div class="summary">
+
+            <div class="summary-row">
+
+                <span>Room</span>
+
+                <strong id="summaryRoom">
+                    -
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Price / Night</span>
+
+                <strong id="summaryPrice">
+                    ₹0
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Stay</span>
+
+                <strong id="summaryNights">
+                    1 night
+                </strong>
+
+            </div>
+
+            <hr>
+
+            <div class="summary-row">
+
+                <span>Final Total</span>
+
+                <strong class="final-total" id="finalTotal">
+                    ₹0
+                </strong>
+
+            </div>
+
+        </div>
+
+        <button class="confirm-btn" onclick="placeBooking()">
+            ✅ Confirm & Place Booking
+        </button>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+    Success
+</div>
+<script>
+    let selectedRoomName = "";
+let selectedRoomPrice = 0;
+
+/* DARK MODE */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+    const button =
+        document.querySelectorAll(".icon-btn")[0];
+
+    if(document.body.classList.contains("dark")){
+
+        button.innerHTML = "☀️";
+
+        localStorage.setItem("luxenest-dark","yes");
+
+    }else{
+
+        button.innerHTML = "🌙";
+
+        localStorage.setItem("luxenest-dark","no");
+    }
+}
+
+if(localStorage.getItem("luxenest-dark") === "yes"){
+
+    document.body.classList.add("dark");
+
+    document
+        .querySelectorAll(".icon-btn")[0]
+        .innerHTML = "☀️";
+}
+
+/* THEME */
+
+function toggleThemePanel(){
+
+    document
+        .getElementById("themePanel")
+        .classList
+        .toggle("show");
+}
+
+function changeTheme(primary,secondary,accent){
+
+    document.documentElement.style.setProperty(
+        "--primary",primary
+    );
+
+    document.documentElement.style.setProperty(
+        "--secondary",secondary
+    );
+
+    document.documentElement.style.setProperty(
+        "--accent",accent
+    );
+
+    localStorage.setItem(
+        "luxenest-theme",
+        JSON.stringify({
+            primary,
+            secondary,
+            accent
+        })
+    );
+
+    showToast("🎨 Theme changed successfully!");
+}
+
+const savedTheme =
+    localStorage.getItem("luxenest-theme");
+
+if(savedTheme){
+
+    const theme = JSON.parse(savedTheme);
+
+    document.documentElement.style.setProperty(
+        "--primary",theme.primary
+    );
+
+    document.documentElement.style.setProperty(
+        "--secondary",theme.secondary
+    );
+
+    document.documentElement.style.setProperty(
+        "--accent",theme.accent
+    );
+}
+
+/* WISHLIST */
+
+function wishlist(button){
+
+    button.classList.toggle("active");
+
+    if(button.classList.contains("active")){
+
+        button.innerHTML = "♥";
+
+        showToast("❤️ Added to wishlist");
+
+    }else{
+
+        button.innerHTML = "♡";
+
+        showToast("Removed from wishlist");
+    }
+}
+
+/* DESTINATION SEARCH */
+function searchHotel(){
+    const destination = document.getElementById("destination").value;
+    const cards = document.querySelectorAll(".room-card");
+    const note = document.getElementById("searchResult");
+
+    if(!destination){
+        showToast("📍 Please select one destination");
+        return;
+    }
+
+    let visible = 0;
+    cards.forEach(card => {
+        const location = card.querySelector(".location")?.innerText.trim().replace("📍 ","") || "";
+        const match = location === destination;
+        card.classList.toggle("hidden-room", !match);
+        if(match) visible++;
+    });
+
+    note.innerHTML = `📍 Showing <strong>${destination}</strong> only — ${visible} room${visible === 1 ? "" : "s"} available.`;
+    showToast(`🔍 Showing rooms in ${destination}`);
+
+    setTimeout(() => {
+        document.getElementById("rooms").scrollIntoView({behavior:"smooth"});
+    },300);
+}
+
+/* BOOKING MODAL */
+function openBooking(room,price){
+    selectedRoomName = room;
+    selectedRoomPrice = price;
+
+    const selectedGuests = document.getElementById("guests").value || "1 Guest";
+    let destination = document.getElementById("destination").value;
+
+    document.querySelectorAll(".room-card").forEach(card => {
+        const title = card.querySelector("h3")?.innerText.trim();
+        if(title === room){
+            destination = card.querySelector(".location")?.innerText.trim().replace("📍 ","") || destination;
+        }
+    });
+
+    destination = destination || "Indiranagar, Bengaluru";
+
+    const searchIn = document.getElementById("searchIn").value;
+    const searchOut = document.getElementById("searchOut").value;
+
+    document.getElementById("selectedRoom").innerText = room;
+    document.getElementById("summaryRoom").innerText = room;
+    document.getElementById("summaryPrice").innerText = "₹" + price.toLocaleString();
+    document.getElementById("finalTotal").innerText = "₹" + price.toLocaleString();
+    document.getElementById("summaryNights").innerText = "1 night";
+    document.getElementById("bookingLocation").value = destination;
+    document.getElementById("bookingGuests").value = selectedGuests;
+
+    document.getElementById("checkin").value = searchIn || "";
+    document.getElementById("checkout").value = searchOut || "";
+
+    if(searchIn){
+        document.getElementById("checkout").min = searchIn;
+    }
+
+    if(searchIn && searchOut && searchOut > searchIn){
+        updateBookingTotal();
+    }
+
+    document.getElementById("bookingModal").classList.add("show");
+}
+
+function closeBooking(){
+    document.getElementById("bookingModal").classList.remove("show");
+}
+
+function updateBookingTotal(){
+    const checkin = document.getElementById("checkin").value;
+    const checkout = document.getElementById("checkout").value;
+
+    if(!checkin || !checkout || checkout <= checkin){
+        document.getElementById("summaryNights").innerText = "1 night";
+        document.getElementById("finalTotal").innerText = "₹" + selectedRoomPrice.toLocaleString();
+        return;
+    }
+
+    const start = new Date(checkin + "T00:00:00");
+    const end = new Date(checkout + "T00:00:00");
+    const nights = Math.max(1, Math.round((end-start)/86400000));
+    const total = selectedRoomPrice * nights;
+
+    document.getElementById("summaryNights").innerText = `${nights} night${nights > 1 ? "s" : ""}`;
+    document.getElementById("finalTotal").innerText = "₹" + total.toLocaleString();
+}
+
+/* PLACE BOOKING */
+function placeBooking(){
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const checkin = document.getElementById("checkin").value;
+    const checkout = document.getElementById("checkout").value;
+    const city = document.getElementById("city").value.trim();
+    const pincode = document.getElementById("pincode").value.trim();
+    const guests = document.getElementById("bookingGuests").value;
+    const destination = document.getElementById("bookingLocation").value;
+
+    if(!name){ showToast("⚠️ Enter your name"); return; }
+    if(!/^[0-9]{10}$/.test(mobile)){
+        showToast("📱 Mobile number must be exactly 10 digits"); return;
+    }
+    if(!email || !/^\S+@\S+\.\S+$/.test(email)){
+        showToast("📧 Enter a valid email"); return;
+    }
+    if(!address){ showToast("🏠 Enter your address"); return; }
+    if(!checkin || !checkout){
+        showToast("📅 Select check-in and check-out dates"); return;
+    }
+    if(checkout <= checkin){
+        showToast("⚠️ Check-out must be after check-in"); return;
+    }
+    if(!city){ showToast("🏙️ Enter your city"); return; }
+    if(!/^[0-9]{6}$/.test(pincode)){
+        showToast("📍 Pincode must be exactly 6 digits"); return;
+    }
+
+    const start = new Date(checkin + "T00:00:00");
+    const end = new Date(checkout + "T00:00:00");
+    const nights = Math.max(1, Math.round((end-start)/86400000));
+    const finalPrice = selectedRoomPrice * nights;
+    const bookingId = "LX" + Math.floor(100000 + Math.random() * 900000);
+
+    const booking = {
+        id: bookingId,
+        room: selectedRoomName,
+        price: selectedRoomPrice,
+        total: finalPrice,
+        name,
+        mobile,
+        email,
+        address,
+        checkin,
+        checkout,
+        city,
+        pincode,
+        guests,
+        destination,
+        nights,
+        status: "Confirmed"
+    };
+
+    const bookings = JSON.parse(localStorage.getItem("luxenest-bookings") || "[]");
+    bookings.unshift(booking);
+    localStorage.setItem("luxenest-bookings", JSON.stringify(bookings));
+
+    renderBookingHistory();
+
+    closeBooking();
+    showToast("🎉 " + selectedRoomName + " booked successfully!");
+
+    document.getElementById("bookingModal").querySelectorAll("input, textarea").forEach(el => {
+        if(!el.readOnly && el.type !== "date") el.value = "";
+    });
+
+    setTimeout(()=>{
+        document.getElementById("history").scrollIntoView({behavior:"smooth"});
+    },600);
+}
+
+/* BOOKING HISTORY */
+function renderBookingHistory(){
+    const history = document.getElementById("historyList");
+    const bookings = JSON.parse(localStorage.getItem("luxenest-bookings") || "[]");
+
+    if(!bookings.length){
+        history.innerHTML = `
+            <div class="history-card">
+                <div class="history-top">
+                    <div>
+                        <div class="hotel-name">No bookings yet</div>
+                        <div class="booking-id">Choose a room and click Book to reserve it.</div>
+                    </div>
+                    <span class="status">Ready to Book</span>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    history.innerHTML = bookings.map((booking, index) => `
+        <div class="history-card">
+            <div class="history-top">
+                <div>
+                    <div class="hotel-name">🏨 ${booking.room}</div>
+                    <div class="booking-id">Booking ID: ${booking.id}</div>
+                </div>
+                <span class="status">${booking.status}</span>
+            </div>
+
+            <div class="history-details">
+                <div class="detail">
+                    <label>Guest</label>
+                    <strong>${booking.name}</strong>
+                </div>
+                <div class="detail">
+                    <label>Destination</label>
+                    <strong>${booking.destination}</strong>
+                </div>
+                <div class="detail">
+                    <label>Check-in</label>
+                    <strong>${booking.checkin}</strong>
+                </div>
+                <div class="detail">
+                    <label>Check-out</label>
+                    <strong>${booking.checkout}</strong>
+                </div>
+                <div class="detail">
+                    <label>Guests</label>
+                    <strong>${booking.guests}</strong>
+                </div>
+                <div class="detail">
+                    <label>Stay</label>
+                    <strong>${booking.nights} night${booking.nights > 1 ? "s" : ""}</strong>
+                </div>
+                <div class="detail">
+                    <label>Mobile</label>
+                    <strong>${booking.mobile}</strong>
+                </div>
+                <div class="detail">
+                    <label>City / Pincode</label>
+                    <strong>${booking.city} - ${booking.pincode}</strong>
+                </div>
+            </div>
+
+            <div class="history-bottom">
+                <div class="total-price">₹${booking.total.toLocaleString()}</div>
+                <button class="cancel-btn" onclick="cancelBooking(${index})">
+                    Cancel Booking
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+/* CANCEL */
+function cancelBooking(index){
+    const bookings = JSON.parse(localStorage.getItem("luxenest-bookings") || "[]");
+    const booking = bookings[index];
+
+    if(!booking) return;
+
+    if(confirm(`Cancel booking ${booking.id} for ${booking.room}?`)){
+        bookings.splice(index, 1);
+        localStorage.setItem("luxenest-bookings", JSON.stringify(bookings));
+        renderBookingHistory();
+        showToast("❌ Booking cancelled successfully");
+    }
+}
+
+/* DIRECTIONS */
+
+function getDirections(){
+
+    showToast("🗺️ Opening hotel location...");
+
+    setTimeout(()=>{
+
+        window.open(
+            "https://www.google.com/maps/search/?api=1&query=12.9784,77.6408",
+            "_blank"
+        );
+
+    },700);
+}
+
+/* TOAST */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.innerText = message;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+
+        toast.classList.remove("show");
+
+    },2500);
+}
+
+/* LOAD SAVED BOOKINGS */
+renderBookingHistory();
+
+/* DATE */
+
+const today =
+    new Date()
+    .toISOString()
+    .split("T")[0];
+
+document.getElementById("searchIn").min = today;
+document.getElementById("searchOut").min = today;
+document.getElementById("checkin").min = today;
+document.getElementById("checkout").min = today;
+
+/* CHECKOUT DATE */
+
+document
+.getElementById("checkin")
+.addEventListener("change",function(){
+
+    document
+    .getElementById("checkout")
+    .min = this.value;
+
+});
+
+/* SEARCH CHECKOUT DATE */
+
+document
+.getElementById("searchIn")
+.addEventListener("change",function(){
+
+    document
+    .getElementById("searchOut")
+    .min = this.value;
+
+});
+
+document.getElementById("checkin").addEventListener("change", updateBookingTotal);
+document.getElementById("checkout").addEventListener("change", updateBookingTotal);
+
+/* CLOSE MODAL */
+
+document
+.getElementById("bookingModal")
+.addEventListener("click",function(e){
+
+    if(e.target === this){
+        closeBooking();
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>
